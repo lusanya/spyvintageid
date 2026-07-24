@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - VintageId{% endblock %}
+
+{% block content %}
+<header>
+    <nav class="navbar">
+        <h1 class="site-title">VintageId</h1>
+        <ul class="nav-links">
+            <li><a href="/accounts/"><i class="bi bi-shop"></i> Marketplace</a></li>
+            <li><a href="/users/login/"><i class="bi bi-box-arrow-in-right"></i> Login</a></li>
+            <li><a href="/finance/"><i class="bi bi-bar-chart-line"></i> Dashboard</a></li>
+            <li><a href="/reviews/"><i class="bi bi-star"></i> Reviews</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <article class="intro">
+        <h2>Welcome to VintageId</h2>
+        <p>Your hub for accounts, finance tracking, and reviews.</p>
+    </article>
+
+    <section class="banner">
+        <img src="{% static 'images/banner.jpg' %}" alt="VintageId banner" class="responsive-img">
+    </section>
+</main>
+{% endblock %}

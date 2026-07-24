@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Centered heading -->
+    <h1 class="dashboard-title">Admin Dashboard</h1>
+
+    <!-- Two-column layout -->
+    <div class="dashboard-grid">
+        <!-- Left: Photo upload form -->
+        <section class="account-form">
+            <h2>Post New Account</h2>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <label>Upload Photos</label>
+                <input type="file" name="images" multiple accept="image/*">
+
+                <div class="form-row">
+                    <label>Title</label>
+                    <input type="text" name="title" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Price</label>
+                    <input type="number" name="price" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Urgency</label>
+                    <select name="urgency">
+                        <option>Normal</option>
+                        <option>High</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Status</label>
+                    <select name="status">
+                        <option>Available</option>
+                        <option>Sold</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-post">Post</button>
+                    <button type="reset" class="btn-discard">Discard</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Right: Preview photo space -->
+        <section class="photo-preview">
+            <h2>Photo Preview</h2>
+            <div class="preview-box">
+                <p>Uploaded photos will appear here.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Posted Accounts -->
+    <section class="account-list">
+        {% for account in accounts %}
+        <div class="account-card">
+            <div class="account-photo">
+                {% for img in account.images.all %}
+                    <img src="{{ img.image.url }}" alt="{{ account.title }}">
+                {% endfor %}
+            </div>
+            <div class="account-info">
+                <h3>{{ account.title }}</h3>
+                <p><strong>Price:</strong> {{ account.price }} Ksh</p>
+                <p><strong>Urgency:</strong> {{ account.urgency }}</p>
+                <p><strong>Status:</strong> {{ account.status }}</p>
+                <div class="account-actions">
+                    <a href="{% url 'edit_account' account.id %}" class="btn-edit">Edit</a>
+                    <a href="{% url 'delete_account' account.id %}" class="btn-delete"
+                       onclick="return confirm('Are you sure you want to delete this account?');">
+                       Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}
+<script>
+document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+    const previewBox = document.querySelector('.preview-box');
+    previewBox.innerHTML = ""; // clear old previews
+
+    Array.from(e.target.files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const img = document.createElement('img');
+            img.src = event.target.result;
+            img.style.width = "100%";
+            img.style.maxHeight = "200px";
+            img.style.objectFit = "contain";
+            img.style.marginBottom = "10px";
+            previewBox.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+    });
+});
+</script>
+

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Edit Account{% endblock %}
+
+{% block content %}
+<div class="edit-wrapper">
+    <div class="edit-card">
+        <h2>Edit Account: {{ account.title }}</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="edit-grid">
+                <!-- Left side: photo area -->
+                <div class="edit-photos">
+                    <h3>Current Photos</h3>
+                    <div id="preview" class="images">
+                        {% for img in account.images.all %}
+                            <img src="{{ img.image.url }}" alt="{{ account.title }}">
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group upload-section">
+                        <label for="photo-upload">Choose Photos</label>
+                        <input id="photo-upload" type="file" name="photos" multiple>
+                        <p class="upload-hint">Upload New Photos (max 6)</p>
+                    </div>
+                </div>
+
+                <!-- Right side: attributes -->
+                <div class="edit-fields">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" name="title" value="{{ account.title }}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="number" name="price" value="{{ account.price }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Urgency</label>
+                        <select name="urgency">
+                            <option value="Normal" {% if account.urgency == "Normal" %}selected{% endif %}>Normal</option>
+                            <option value="High" {% if account.urgency == "High" %}selected{% endif %}>High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select name="status">
+                            <option value="Available" {% if account.status == "Available" %}selected{% endif %}>Available</option>
+                            <option value="Sold" {% if account.status == "Sold" %}selected{% endif %}>Sold</option>
+                        </select>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                        <a href="{% url 'admin_dashboard' %}" class="btn-cancel">Discard Changes</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Live preview script -->
+<script>
+document.getElementById('photo-upload').addEventListener('change', function(event) {
+    const preview = document.getElementById('preview');
+    preview.innerHTML = ''; // clear old previews
+    const files = event.target.files;
+    for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            preview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+{% endblock %}

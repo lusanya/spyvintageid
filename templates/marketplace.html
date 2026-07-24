@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Marketplace{% endblock %}
+
+{% block content %}
+<div class="market-grid">
+    {% for account in accounts %}
+        <div class="market-card">
+            <div class="market-grid-inner">
+                <!-- Left side: larger photo -->
+                <div class="market-photos">
+                    {% for img in account.images.all %}
+                        <img src="{{ img.image.url }}" alt="{{ account.title }}">
+                    {% endfor %}
+                </div>
+
+                <!-- Right side: details -->
+                <div class="market-details">
+                    <h3>{{ account.title }}</h3>
+                    <p><strong>Price:</strong> {{ account.price }} Ksh</p>
+                    <p><strong>Urgency:</strong> {{ account.urgency }}</p>
+                    <p><strong>Status:</strong>
+                        {% if account.status == "Sold" %}
+                            <span class="status-sold">Sold Out</span>
+                        {% else %}
+                            <span class="status-available">Available</span>
+                        {% endif %}
+                    </p>
+
+                    <!-- Contact info -->
+                    <p><strong>Email:</strong> {{ account.admin.email }}</p>
+
+                    <!-- WhatsApp Buy button -->
+                    {% if account.status != "Sold" %}
+                        <a class="btn-buy"
+                           href="https://wa.me/2547XXXXXXXX?text=Hello%2C%20I%20am%20interested%20in%20{{ account.title }}%20-%20{{ account.price }}%20Ksh%20(Urgency:%20{{ account.urgency }}%2C%20Status:%20{{ account.status }})%0AView%20listing:%20{{ request.build_absolute_uri|slice:':-1' }}accounts/{{ account.id }}/"
+                           target="_blank">
+                           Buy via WhatsApp
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No accounts available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

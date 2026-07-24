@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4 text-center">User Reviews</h2>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    {% for review in reviews %}
+      <div class="card mb-3 p-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5 class="mb-1">{{ review.user.username }}</h5>
+          <div>
+            {% for i in "12345"|slice:":review.rating" %}
+              ⭐
+            {% endfor %}
+          </div>
+        </div>
+        <p class="mt-2">{{ review.comment }}</p>
+        <small class="text-muted">Posted on {{ review.created_at|date:"M d, Y" }}</small>
+      </div>
+    {% empty %}
+      <p class="text-center">No reviews yet. Be the first to leave feedback!</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

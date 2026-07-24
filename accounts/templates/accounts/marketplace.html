@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Marketplace</h2>
+<div class="row">
+  {% for account in accounts %}
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm">
+        <img src="{{ account.photos.0 }}" class="card-img-top" alt="Account">
+        <div class="card-body">
+          <h5 class="card-title">Posted by {{ account.admin }}</h5>
+          <p class="card-text">Price: {{ account.price }} Ksh</p>
+          <span class="badge {% if account.urgency == 'Urgent' %}bg-danger{% else %}bg-success{% endif %}">
+            {{ account.urgency }}
+          </span>
+          <div class="mt-3">
+            <a href="/transactions/pay/{{ account.id }}/" class="btn btn-primary w-100">💳 Pay Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No accounts available.</p>
+  {% endfor %}
+</div>
+{% endblock %}
